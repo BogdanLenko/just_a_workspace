@@ -24,9 +24,9 @@ export default function Backdrop({ isOpen, onClick, children, pageStyle }: IBack
   useEffect(() => {
     if (isOpen) {
       display.value = 'flex'
-      animatedBgOpacity.value = withTiming(0.3, { duration: 180 })
+      animatedBgOpacity.value = withTiming(0.3, { duration: 150 })
     } else {
-      animatedBgOpacity.value = withTiming(0, { duration: 120 }, (finished) => {
+      animatedBgOpacity.value = withTiming(0, { duration: 150 }, (finished) => {
         if (finished) {
           'worklet'
           display.value = 'none'

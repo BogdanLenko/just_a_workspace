@@ -1,7 +1,7 @@
 import { Theme } from "@/constants/theme";
 import { IPopupMenu } from "@/types/popupMenu.type";
 import { CirclePlus } from "lucide-react-native";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, {
   createAnimatedComponent,
@@ -12,7 +12,7 @@ import Animated, {
 } from "react-native-reanimated";
 import Backdrop from "../ui/backdrop";
 import { useAtom } from "jotai";
-import { activeWorkspace, isOpenAddWorkspacePopup, workspacePopupAtom } from "@/state/state";
+import { activeWorkspace, isOpenAddWorkspacePopup, showWorkspaceBackdrop, workspacePopupAtom } from "@/state/state";
 import { Href, usePathname, useRouter } from "expo-router";
 import WorkspaceMenuItem from "./workspaceMenuItem";
 
@@ -29,6 +29,7 @@ export default function WorkspaceMenu({
 
   const isPressed = useSharedValue(0)
 
+  const [showBackdrop, setShowBackdrop] = useAtom(showWorkspaceBackdrop)
   const [isOpenMenu, setIsOpenMenu] = useAtom(workspacePopupAtom)
   const [isOpenPopup, setIsOpenPopup] = useAtom(isOpenAddWorkspacePopup)
   const [currentWorkspace, setCurrentWorkspace] = useAtom(activeWorkspace)
@@ -61,6 +62,7 @@ export default function WorkspaceMenu({
 
   useEffect(() => {
     if (isOpenMenu) {
+      setShowBackdrop(true)
       display.value = 'flex'
       animatedTranslateY.value = withTiming(0, {duration: 180})
       animatedOpacity.value = withTiming(1, { duration: 180 });
@@ -73,7 +75,7 @@ export default function WorkspaceMenu({
   }, [isOpenMenu]);
 
   return (
-      <Backdrop isOpen={isOpen} onClick={() => setIsOpen(false)}>
+    <Backdrop isOpen={showBackdrop} onClick={() => {setIsOpen(false); setShowBackdrop(false)}}>
         <Animated.View
           style={[
             styles.menu,
@@ -94,6 +96,7 @@ export default function WorkspaceMenu({
 
         <AnimatedPressable style={[styles.secondBlock, animatedBackground]}
           onPress={() => {
+            setShowBackdrop(false)
           setIsOpenPopup(true)
           setIsOpen(false)
           }}
@@ -118,7 +121,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     borderRadius: Theme.Radii.md,
-    backgroundColor: Theme.Colors.popup,
+    backgroundColor: Theme.Colors.floating,
     marginBottom: Theme.Spacing.sm,
   },
   scrollContent: {

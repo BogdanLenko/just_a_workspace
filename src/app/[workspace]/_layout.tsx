@@ -8,7 +8,7 @@ import { IPopupMenu, PopupPosition } from '@/types/popupMenu.type';
 import { NAVIGATION } from '@/constants/data/navigation.data';
 import { Theme } from '@/constants/theme';
 import { useAtom, useSetAtom } from 'jotai';
-import { activeWorkspace, isOpenPopup, popupParams, taskDataAtom, workspaceList, workspacePopupAtom } from '@/state/state';
+import { activeWorkspace, isOpenPopup, popupParams, showWorkspaceBackdrop, taskDataAtom, workspaceList, workspacePopupAtom } from '@/state/state';
 import AddTodoPopup from '@/components/todo/addTodoPopup';
 import { TaskManager } from '@/db/tasksManager';
 import { TodoPopup } from '@/components/todo/todoPopup';
@@ -35,6 +35,7 @@ export default function TabsLayout() {
 
   const setTodoData = useSetAtom(taskDataAtom)
   useEffect(() => {
+    if (!currentWorkspace) return
     WorkspaceManager.getWorkspaceList().then((result) => {
       if (!result?.length) {
         setWorkspaces([])
@@ -43,11 +44,11 @@ export default function TabsLayout() {
       const filteredWorkspaces = result.filter((item) => item.id !== currentWorkspace!.id)
       setPopupData(filteredWorkspaces)
     })
-    TaskManager.getTasksFromWorkspace(currentWorkspace!.id).then((result) => {
+    TaskManager.getTasksFromWorkspace(currentWorkspace.id).then((result) => {
       setTodoData(result ?? [])
     }
     ).catch((err) => console.error(err))
-    }, [currentWorkspace])
+    }, [currentWorkspace, workspaces])
 
   return (
     <View ref={testRef} style={styles.container}>
@@ -57,7 +58,7 @@ export default function TabsLayout() {
         {...popupParam}
         isOpen={isOpenModal} />}
       <TodoPopup />
-      <WorkspaceMenu onItemClick={() => {}} setIsOpen={setIsOpen} isOpen={isOpen} items={popupData} />
+      <WorkspaceMenu height={140} onItemClick={() => {}} setIsOpen={setIsOpen} isOpen={isOpen} items={popupData} />
       <Header></Header>
       <TopTabs
         style={styles.topTabs}

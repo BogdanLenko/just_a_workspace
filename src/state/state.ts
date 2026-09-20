@@ -9,8 +9,10 @@ export const isOpenTodoModal = atom<boolean>(false)
 export const isBackdrop = atom<boolean>(false)
 export const backdropOnClick = atom<(() => void) | null>(null)
 export const currentTodoId = atom<string | null>(null)
+
 export const workspaceList = atom<Workspace[]>([])
 export const isOpenAddWorkspacePopup = atom<boolean>(false)
+export const showWorkspaceBackdrop = atom<boolean>(false)
 export const activeWorkspace = atom<Workspace | null>(null)
 
 export const popupParams = atom<Omit<IPopup, 'isOpen'> | null>(null)

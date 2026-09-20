@@ -21,7 +21,9 @@ export const useWorkspace = () => {
   const createWorkspace = (data: Omit<Workspace, 'id'>) => {
     const newWorkspace: Workspace = {
       id: crypto.randomUUID(),
-      title: data.title
+      title: data.title,
+      createdAt: null,
+      updatedAt: null,
     }
     setWorkspaces(prev => [...prev, newWorkspace])
     syncService.enqueue<Workspace>({

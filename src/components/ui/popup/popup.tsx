@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 
 export interface IPopup {
   isOpen: boolean
+  showBackdrop?: boolean
   position: {
     top: number,
     left: number
@@ -34,7 +35,8 @@ export default function Popup({
   beforePopupClose,
   beforePopupOpen,
   position,
-  backdropClick
+  backdropClick,
+  showBackdrop,
 }: IPopup) {
 
   const [height, setHeight] = useState<number>(0)
@@ -131,6 +133,6 @@ const styles = StyleSheet.create({
   popup: {
     backgroundColor: Theme.Colors.popup,
     borderRadius: Theme.Radii.md,
-    zIndex: Theme.ZPlacing.popup,
+    zIndex: Theme.ZPlacing.popup + 50,
   },
 })
