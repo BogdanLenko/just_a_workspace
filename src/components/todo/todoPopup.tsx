@@ -231,7 +231,6 @@ export function TodoPopup() {
           bottom: Theme.Spacing.xxl,
           left: Theme.Spacing.lg,
           right: Theme.Spacing.lg,
-          backgroundColor: Theme.Colors.danger,
         }} title={'Delete Task'} onClick={() => { removeTodo(todoId!); setIsOpen(false)}} />
         </Animated.View>
       </Backdrop>

@@ -46,7 +46,7 @@ export default function TodoItem({ title, isDone, id, priority, description }: O
       delayLongPress={300}
       style={styles.todoItem}>
       <CheckBox
-        size={Theme.Icons.sizeMd + Theme.Spacing.sm}
+        size={Theme.Icons.sizeSm + Theme.Spacing.sm}
         isChecked={isDone || false}
         onChange={() => {}} />
       <View>
@@ -62,7 +62,7 @@ export default function TodoItem({ title, isDone, id, priority, description }: O
 const styles = StyleSheet.create({
   todoItem: {
     flexDirection: 'row',
-    gap: Theme.Spacing.md,
+    gap: Theme.Spacing.sm,
     alignItems: 'center',
     width: '100%',
     paddingVertical: Theme.Spacing.sm,
