@@ -1,9 +1,21 @@
-import {StyleSheet, View} from "react-native";
-import {useCallback, useMemo} from "react";
+import {StyleSheet, Text, View} from "react-native";
+import {useEffect, useMemo, useState} from "react";
 import ClockCircleElement from "@/components/time/circle-element";
+import {Theme} from "@/constants/theme";
+import {getDeltaTime} from "@/utils/time/getDeltaTime";
 
 
 export default function ClockCircle({ radius, elemAmount }: {radius: number, elemAmount: number}){
+
+    const [now, setNow] = useState(() => Date.now());
+
+    useEffect(() => {
+        const intervalId = setInterval(() => {
+            setNow(Date.now());
+        }, 500);
+
+        return () => clearInterval(intervalId);
+    }, []);
 
     const elemProperties: {
         deltaX: number,
@@ -31,10 +43,12 @@ export default function ClockCircle({ radius, elemAmount }: {radius: number, ele
             height: radius * 2,
             borderRadius: radius,
         }]}>
+            <Text style={style.time}>{now}</Text>
             {
                 elemProperties.map((elem, i) => {
                     return <ClockCircleElement
                         key={i}
+                        isFilled={false}
                         rotation={elem.rotation}
                         fillPercentage={0}
                         deltaX={elem.deltaX}
@@ -48,5 +62,13 @@ export default function ClockCircle({ radius, elemAmount }: {radius: number, ele
 
 const style = StyleSheet.create({
     clockCircle: {
-    }
+        position: "relative",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    time: {
+        fontSize: Theme.Typography.sizes.xxl.fontSize + 10,
+        color: Theme.Colors.textPrimary,
+    },
 })

@@ -19,27 +19,27 @@ export const Theme = {
     selected: '#27353e',
     popupOnClick: '#3d3d3d',
     contrast: '#f8f8f8',
-    accentMuted: 'rgba(34, 153, 242, 0.15)', // Для фона выделенных элементов/чипсов
+    accentMuted: 'rgba(34, 153, 242, 0.15)',
 
     // Statuses
-    success: '#34C759', // Success
-    danger: '#FF453A',  // Danger
-    warning: '#FF9F0A', // Warning
+    success: '#34C759',
+    danger: '#FF453A',
+    warning: '#FF9F0A',
 
     // Surface & Layout (Dark mode hierarchy)
-    background: '#101010', // True black
-    surface: '#181818',    // Карточки, элементы списка
-    floating: '#232323',   // Плавающие панели, таббар
-    popup: '#282828',      // Модалки, меню, контекстные окна
+    background: '#101010',
+    surface: '#181818',
+    floating: '#232323',
+    popup: '#282828',
 
     // Interactive States & Borders
-    border: '#2C2C2E',     // Разделители списков, бордеры инпутов  // Фон выбранного элемента
-    disabled: '#3A3A3C',   // Заблокированные кнопки
+    border: '#2C2C2E',
+    disabled: '#3A3A3C',
 
     // Text Hierarchy
     textPrimary: '#FFFFFF',
-    textSecondary: '#787878', // Поправлена опечатка + более контрастный серый
-    textMuted: '#636366',     // Плейсхолдеры, отключенный текст
+    textSecondary: '#787878',
+    textMuted: '#636366',
     textOnAccent: '#FFFFFF',
 
     shadow: 'rgba(0, 0, 0, 0.5)',
@@ -116,6 +116,16 @@ export const Theme = {
       openDurationMs: 180,
       closeDurationMs: 120,
     },
+  },
+
+  Time: {
+    clock: {
+      element: {
+        height: 25,
+        width: 8,
+        borderRadius: 999,
+      }
+    }
   }
 } as const;
 

@@ -7,16 +7,12 @@ import ClockCircle from "@/components/time/clock-circle";
 export default function TimeScreen() {
   return (
     <View style={{ flex: 1, paddingBottom: FloatingTabBarInset, justifyContent: "center", alignItems: "center", backgroundColor: Theme.Colors.surface }}>
-      <Text style={{color: "white", fontSize: 36}}>Time</Text>
-      <ClockCircle elemAmount={20} radius={100} />
+        <ClockCircle elemAmount={31} radius={150} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
     clock: {
-        position: "absolute",
-        top: '35%',
-        left: '27%',
     }
 });

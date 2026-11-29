@@ -8,19 +8,22 @@ export default function ClockCircleElement({
                                                deltaX,
                                                deltaY,
                                                radius,
+                                               isFilled,
                                            }:
                                            {
                                                rotation: number,
                                                fillPercentage: number,
-                                           deltaX: number,
-                                           deltaY: number,
+                                               deltaX: number,
+                                               deltaY: number,
                                                radius: number,
+                                               isFilled: boolean,
                                            }) {
     return (
         <View style={[{
-            transform: [{rotate: `${rotation}deg`}],
-            top: deltaY,
-            left: radius + deltaX,
+            transform: [{rotate: `${rotation}deg`,}],
+            top: radius + deltaY,
+            left: 2 * radius + deltaX,
+            backgroundColor: isFilled ? Theme.Colors.accent : Theme.Colors.popupOnClick,
         }, style.clockElement]}></View>
     );
 }
@@ -28,9 +31,8 @@ export default function ClockCircleElement({
 const style = StyleSheet.create({
     clockElement: {
         position: "absolute",
-        width: 5,
-        height: 20,
-        borderRadius: 50,
-        backgroundColor: Theme.Colors.accent,
+        width: Theme.Time.clock.element.width,
+        height: Theme.Time.clock.element.height,
+        borderRadius: Theme.Time.clock.element.borderRadius,
     },
 })
