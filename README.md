@@ -1,4 +1,4 @@
-# Jaw — The Monolithic Workspace for Students
+# Jaw: The Monolithic Workspace for Students (Concept)
 
 > **One app. Everything connected. Works offline.**
 
@@ -10,7 +10,7 @@ Link a note inside a task. Attach a pomodoro to your assignment. Generate flashc
 
 ### ✨ Preview
 
-> First video demo — smooth modern transitions + workspace popup picker
+> First video demo: smooth modern transitions + workspace popup picker
 
 <p align="center">
   <img src="./screenshots/preview.gif" width="280" alt="Jaw demo — transitions & workspace picker" />
@@ -37,12 +37,12 @@ Link a note inside a task. Attach a pomodoro to your assignment. Generate flashc
 
 ### Why Jaw?
 
-Most productivity apps force you to juggle 5 different tools: Todoist for tasks, Anki for flashcards, Notion for notes, a pomodoro app for focus... Context switching kills productivity.
+Most productivity apps force you to juggle 5 different tools: Todoist for tasks, Anki for flashcards, Notion for notes, a pomodoro app for focus.. Context switching kills productivity.
 
 **Jaw fixes this with two principles:**
 
 **1. Local-First**
-Works 100% offline. No internet? No problem. Create tasks, write notes, run timers — everything works locally with SQLite. When you're back online, it syncs automatically (sync server with conflict resolution — WIP).
+Works 100% offline. No internet? No problem. Create tasks, write notes, run timers, everything works locally with SQLite:) When you're back online, it syncs automatically (sync server with conflict resolution - WIP).
 
 **2. All-in-One, Deeply Integrated**
 It's not just 4 apps in one tab bar. Modules are linked on an entity level:
@@ -68,12 +68,11 @@ One workspace. Zero context switching.
 
 ### 🛠️ Tech Stack
 
-- **React Native + Expo** `~57.0.10` (Expo Router, Dev Client)
+- **React Native + Expo:** `~57.0.10` (Expo Router, Dev Client)
 - **TypeScript**
-- **Reanimated 4** + Gesture Handler + Worklets — for fluid animations
-- **SQLite + Drizzle ORM** — local-first persistence
-- **Jotai** — minimal state management
-- **Design inspo:** Telegram — for its brilliant UX/UI and engineering
+- **Reanimated 4** + Gesture Handler + Worklets: for fluid animations
+- **SQLite + Drizzle ORM:** local-first persistence
+- **Jotai:** minimal state management
 
 Check `package.json` and `app.json` for the full setup.
 
@@ -109,9 +108,9 @@ Open in:
 
 - [x] Smooth transitions & workspace picker
 - [x] Todo list foundation
-- [ ] Complete SQLite integration (Drizzle)
+- [x] Complete SQLite integration (Drizzle)
 - [ ] Fully local usable release
-- [ ] Sync server — synchronization + conflict resolution
+- [ ] Sync server: synchronization + conflict resolution
 - [ ] Multi-user & public workspaces
 - [ ] Live-editing for tasks, notes, timers
 
@@ -119,7 +118,7 @@ Open in:
 
 ### 🎨 Design Feedback Wanted
 
-I'm a developer, not a designer. If you have ideas on how to make Jaw more user-friendly and responsive, please open an issue or discussion — I'd love to hear it!
+I'm a developer, not a designer. If you have ideas on how to make Jaw more user-friendly and responsive, please open an issue or discussion, I'd love to hear it:)
 
 ---
 
@@ -129,4 +128,4 @@ Private WIP. More info soon.
 
 ---
 
-<p align="center">Built with ❤️ — more devlogs coming soon!</p>
+<p align="center">Built with ❤️ for students</p>
